@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.5](https://github.com/abraham-ukachi/ab-nextjs-core/compare/v0.2.4...v0.2.5) (2026-12-31)
+
+* 🧷 **Collapsed rail:** in `variant="panes"` from 768px, the collapsed rail (`[data-ab-part="rail"]`) no longer scrolls as a whole and no longer reserves a stable scrollbar gutter, so AbSidebar's own icon list can scroll and its icons stay centred (components 0.10.3). The same rail-only rule keeps the rail clipped at ≥ 1920px. The open sidebar keeps `overflow: hidden auto` and `scrollbar-gutter: stable`. Client and server CSS twins both change.
+
 ## [0.2.4](https://github.com/abraham-ukachi/ab-nextjs-core/compare/v0.2.3...v0.2.4) (2026-11-12)
 
 * Normalize the changelog format and backfill missing entries.
