@@ -381,6 +381,14 @@
   .abAppLayout[data-variant="panes"] .abAppLayout__contentWrapper > [data-ab-part="rail"] {
     width: var(--ab-rail-width); /* 🧷 rail (layout flag or AbSidebar's own rail markup) */
   }
+  /* 🧷 0.2.5: the collapsed rail does not scroll as a whole and reserves no scrollbar gutter. It used to share the
+     sidebar's overflow: hidden auto and scrollbar-gutter: stable, which in Chromium reserved about 15px and pushed
+     the 40px icons left of centre. The rail clips instead; AbSidebar's own icon list scrolls (components 0.10.3+).
+     Only [data-ab-part="rail"]: the open sidebar keeps its scrolling and stable gutter. */
+  .abAppLayout[data-variant="panes"] .abAppLayout__contentWrapper > [data-ab-part="rail"] {
+    overflow: hidden; /* 🔒 the strip itself never scrolls */
+    scrollbar-gutter: auto; /* 📏 no reserved gutter, so the icons stay centred */
+  }
   .abAppLayout[data-variant="panes"] .abAppLayout__contentWrapper > [data-ab-part="bottomBar"] {
     display: none; /* 🙈 sidebar replaces it */
   }
@@ -453,6 +461,10 @@
   }
   .abAppLayout[data-variant="panes"] .abAppLayout__contentWrapper > :is([data-ab-part="sidebar"], [data-ab-part="rail"]) {
     overflow: hidden auto; /* 📜 the sidebar still scrolls (radius kept) */
+  }
+  /* 🧷 0.2.5: the collapsed rail still clips here (the rule above would make it scroll again) */
+  .abAppLayout[data-variant="panes"] .abAppLayout__contentWrapper > [data-ab-part="rail"] {
+    overflow: hidden; /* 🔒 */
   }
 }
 
